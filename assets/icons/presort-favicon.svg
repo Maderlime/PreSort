@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <style>
+    .bg { fill: #FFFFFF; }
+    .cutout { fill: #FFFFFF; stroke: #FFFFFF; }
+    .purple { fill: #5E17EB; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #14171F; }
+      .cutout { fill: #14171F; stroke: #14171F; }
+      .purple { fill: #7B42FF; }
+    }
+  </style>
+  <defs>
+    <path id="presort-blue-folder" d="
+      M 40 39
+      L 424 39
+      A 22 22 0 0 1 446 61
+      L 446 300
+      L 18 300
+      L 18 61
+      A 22 22 0 0 1 40 39
+      Z
+    "/>
+    <path id="presort-purple-folder" d="
+      M 38 200
+      L 309 200
+      L 309 131
+      A 22 22 0 0 1 331 109
+      L 715 109
+      A 22 22 0 0 1 737 131
+      L 737 360
+      L 18 360
+      L 18 220
+      A 20 20 0 0 1 38 200
+      Z
+    "/>
+    <path id="presort-green-folder" d="
+      M 40 274
+      L 578 274
+      L 578 201
+      A 22 22 0 0 1 600 179
+      L 984 179
+      A 22 22 0 0 1 1006 201
+      L 1006 968
+      A 24 24 0 0 1 982 992
+      L 42 992
+      A 24 24 0 0 1 18 968
+      L 18 296
+      A 22 22 0 0 1 40 274
+      Z
+    "/>
+  </defs>
+
+  <rect class="bg" width="1024" height="1024" rx="224"/>
+
+  <g transform="translate(512 512) scale(0.78) translate(-512 -515.5)">
+    <use href="#presort-blue-folder" fill="#38B6FF"/>
+    <use href="#presort-purple-folder" class="cutout" stroke-width="42" stroke-linejoin="round"/>
+    <use href="#presort-purple-folder" class="purple"/>
+    <use href="#presort-green-folder" class="cutout" stroke-width="40" stroke-linejoin="round"/>
+    <use href="#presort-green-folder" fill="#00BF63"/>
+    <circle cx="512" cy="637" r="254" fill="none" stroke="#FFFFFF" stroke-width="57"/>
+    <circle cx="590" cy="544" r="34.5" fill="#FFFFFF"/>
+    <circle cx="921" cy="338" r="34.5" fill="#FFFFFF"/>
+  </g>
+</svg>

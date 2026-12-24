@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Back Folder (Sky Blue) -->
+    <path id="presort-blue-folder" d="
+      M 40 39
+      L 424 39
+      A 22 22 0 0 1 446 61
+      L 446 300
+      L 18 300
+      L 18 61
+      A 22 22 0 0 1 40 39
+      Z
+    "/>
+
+    <!-- Middle Folder (Electric Purple) -->
+    <path id="presort-purple-folder" d="
+      M 38 200
+      L 309 200
+      L 309 131
+      A 22 22 0 0 1 331 109
+      L 715 109
+      A 22 22 0 0 1 737 131
+      L 737 360
+      L 18 360
+      L 18 220
+      A 20 20 0 0 1 38 200
+      Z
+    "/>
+
+    <!-- Front Camera-Folder (Emerald Green) -->
+    <path id="presort-green-folder" d="
+      M 40 274
+      L 578 274
+      L 578 201
+      A 22 22 0 0 1 600 179
+      L 984 179
+      A 22 22 0 0 1 1006 201
+      L 1006 968
+      A 24 24 0 0 1 982 992
+      L 42 992
+      A 24 24 0 0 1 18 968
+      L 18 296
+      A 22 22 0 0 1 40 274
+      Z
+    "/>
+  </defs>
+
+  <!-- Full-bleed Light Mode Canvas -->
+  <rect width="1024" height="1024" fill="#FFFFFF"/>
+
+  <!-- Centered PreSort Mark (padded cleanly for iOS & Android icon masks) -->
+  <g transform="translate(512 512) scale(0.78) translate(-512 -515.5)">
+    <!-- Back Blue Folder -->
+    <use href="#presort-blue-folder" fill="#38B6FF"/>
+
+    <!-- Middle Purple Folder with white cutout gap -->
+    <use href="#presort-purple-folder" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="42" stroke-linejoin="round"/>
+    <use href="#presort-purple-folder" fill="#5E17EB"/>
+
+    <!-- Front Green Camera-Folder with white cutout gap -->
+    <use href="#presort-green-folder" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="40" stroke-linejoin="round"/>
+    <use href="#presort-green-folder" fill="#00BF63"/>
+
+    <!-- Camera Lens Outer Ring -->
+    <circle cx="512" cy="637" r="254" fill="none" stroke="#FFFFFF" stroke-width="57"/>
+
+    <!-- Lens Specular Highlight Dot -->
+    <circle cx="590" cy="544" r="34.5" fill="#FFFFFF"/>
+
+    <!-- Flash Indicator Dot -->
+    <circle cx="921" cy="338" r="34.5" fill="#FFFFFF"/>
+  </g>
+</svg>

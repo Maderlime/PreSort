@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>PreSort — Private, camera-first photo organization</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f5f4f0" />
+		<meta name="description" content="PreSort is a private, camera-first app for iOS that saves photos straight into the album you choose—stored strictly on your device." />
+		<meta property="og:title" content="PreSort — Snap straight into the right album" />
+		<meta property="og:description" content="A private, camera-first photo app for iOS. Pick an album, customize your camera, and save directly to your iPhone's Photos library." />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://maderlime.github.io/PreSort/" />
+		<meta property="og:image" content="https://maderlime.github.io/PreSort/assets/icons/apple-touch-icon.png" />
+		<link rel="icon" type="image/svg+xml" href="assets/icons/presort-favicon.svg" />
+		<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+		<link rel="stylesheet" href="assets/css/site.css" />
+		<script src="assets/js/site.js" defer></script>
+	</head>
+	<body>
+		<div class="site-shell">
+			<header class="site-topbar">
+				<a class="brand" href="index.html" aria-label="PreSort home">
+					<span class="brand-mark" aria-hidden="true">
+						<img src="assets/icons/presort-icon.svg" alt="" width="36" height="36" />
+					</span>
+					<span>presort<span class="brand-period">.</span></span>
+				</a>
+				<nav class="site-nav" aria-label="Primary">
+					<a href="#features">Features</a>
+					<a href="#marketplace">Marketplace</a>
+					<a href="support.html">Support</a>
+					<a href="privacy.html">Privacy</a>
+					<a class="nav-cta" href="camera.html">Web Camera</a>
+				</nav>
+			</header>
+
+			<main>
+				<section class="hero" aria-labelledby="hero-title">
+					<div>
+						<div class="hero-badge">
+							<span class="hero-badge-dot" aria-hidden="true"></span>
+							<span>iOS · Private by design</span>
+						</div>
+						<h1 id="hero-title">Snap straight into the right album.</h1>
+						<p class="hero-lead">
+							PreSort is a camera-first photo app that lets you choose the destination album before you press the shutter.
+							Photos save straight to your iPhone's native Photos library—with zero accounts, zero cloud uploads,
+							and a camera you can customize to feel yours.
+						</p>
+						<div class="hero-actions">
+							<a class="site-btn site-btn-primary" href="camera.html">
+								<svg viewBox="0 0 24 24" aria-hidden="true">
+									<path d="M4 8.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 10v8A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5Z" />
+									<circle cx="12" cy="13.5" r="3.5" />
+								</svg>
+								<span>Try Web Camera</span>
+							</a>
+							<a class="site-btn site-btn-secondary" href="#features">Explore Features</a>
+						</div>
+						<ul class="trust-list" aria-label="Key guarantees">
+							<li>
+								<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" /></svg>
+								<span>100% on-device storage</span>
+							</li>
+							<li>
+								<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" /></svg>
+								<span>No account required</span>
+							</li>
+							<li>
+								<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8" /></svg>
+								<span>Works completely offline</span>
+							</li>
+						</ul>
+					</div>
+
+					<div class="hero-stage">
+						<div class="phone-frame" aria-label="Interactive PreSort camera preview">
+							<div class="phone-screen" id="hero-phone-screen">
+								<div class="phone-grid" aria-hidden="true"></div>
+								<div class="phone-flash" id="hero-flash" aria-hidden="true"></div>
+
+								<div class="phone-topbar">
+									<button class="vf-pill" id="hero-album-pill" type="button" title="Switch destination album">
+										<svg viewBox="0 0 20 20" aria-hidden="true">
+											<rect x="3" y="4" width="14" height="12" rx="2" />
+											<path d="m6 13 3-3 2.5 2.5 2-2 2.5 2.5" />
+										</svg>
+										<span id="hero-album-label">Morning Walk</span>
+									</button>
+									<span class="vf-pill vf-pill-live" aria-hidden="true">
+										<span class="vf-live-dot"></span>
+										LIVE
+									</span>
+								</div>
+
+								<div class="phone-center">
+									<div class="vf-reticle" aria-hidden="true"></div>
+									<div class="vf-toast" id="hero-toast" role="status" aria-live="polite"></div>
+								</div>
+
+								<div class="phone-bottom">
+									<div class="vf-controls">
+										<span class="vf-circle-btn" aria-hidden="true">
+											<svg viewBox="0 0 24 24">
+												<rect x="4" y="5" width="16" height="14" rx="2.5" />
+												<path d="m8 15 3-3 3 3 2-2 3 3" />
+											</svg>
+										</span>
+										<button class="vf-shutter" id="hero-shutter" type="button" aria-label="Test shutter button">
+											<span class="vf-shutter-art" id="hero-shutter-art"></span>
+										</button>
+										<span class="vf-circle-btn" aria-hidden="true">
+											<svg viewBox="0 0 24 24">
+												<path d="M4 9.5 5.5 5h13L20 9.5" />
+												<path d="M5 10v8.5h14V10" />
+												<path d="M9.5 18.5V13h5v5.5" />
+											</svg>
+										</span>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="theme-switcher" role="group" aria-label="Preview Marketplace themes">
+							<button class="theme-chip" type="button" data-theme="classic" aria-pressed="false">
+								<span class="theme-dot" style="background: #2c312d"></span>
+								Classic Studio
+							</button>
+							<button class="theme-chip" type="button" data-theme="bloom" aria-pressed="false">
+								<span class="theme-dot" style="background: #f7a8b8"></span>
+								Garden Bloom
+							</button>
+							<button class="theme-chip" type="button" data-theme="honeybee" aria-pressed="true">
+								<span class="theme-dot" style="background: #f9c74f"></span>
+								Honeybee Meadow
+							</button>
+							<button class="theme-chip" type="button" data-theme="midnight" aria-pressed="false">
+								<span class="theme-dot" style="background: #c4b5fd"></span>
+								Midnight Pastel
+							</button>
+						</div>
+						<p class="stage-hint">Tap the album pill, themes, or shutter button to preview PreSort.</p>
+					</div>
+				</section>
+
+				<section class="site-section" id="features" aria-labelledby="features-title">
+					<div class="section-heading">
+						<p class="eyebrow">Built for photography first</p>
+						<h2 id="features-title">Organize as you shoot—not hours later.</h2>
+						<p>Skip sorting through hundreds of unsorted Recents. PreSort keeps capture fast and album organization effortless.</p>
+					</div>
+					<div class="feature-grid">
+						<article class="feature-card">
+							<div class="feature-icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24">
+									<path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-9.5Z" />
+									<path d="M12 11v5M9.5 13.5h5" />
+								</svg>
+							</div>
+							<h3>Choose the destination first</h3>
+							<p>
+								Pick a PreSort album or create a new one right from the top of the viewfinder. Prefer a quick loose shot?
+								Leave the album unset to save straight to your phone's default Photos location.
+							</p>
+						</article>
+
+						<article class="feature-card">
+							<div class="feature-icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24">
+									<rect x="4" y="5" width="16" height="14" rx="2.5" />
+									<circle cx="9.5" cy="10" r="1.5" />
+									<path d="m20 15.5-4.5-4.5-6 6" />
+								</svg>
+							</div>
+							<h3>Clear photo ownership</h3>
+							<p>
+								Photos live directly inside Apple Photos—never locked inside a proprietary vault.
+								You can also import an existing photo album into PreSort by reference without copying or moving originals.
+							</p>
+						</article>
+
+						<article class="feature-card">
+							<div class="feature-icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24">
+									<circle cx="12" cy="12" r="3" />
+									<path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3" />
+								</svg>
+							</div>
+							<h3>Honest camera controls</h3>
+							<p>
+								Tap to focus, lock manual focus, adjust exposure compensation, switch lenses, pinch to zoom, frame with
+								composition grids, and arm optional silent Live Photo motion clips—adapted cleanly to your phone's hardware.
+							</p>
+						</article>
+
+						<article class="feature-card">
+							<div class="feature-icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24">
+									<rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+									<path d="M17 8.5h1.5v4H17" />
+									<circle cx="12" cy="17.5" r="1" />
+								</svg>
+							</div>
+							<h3>iPhone Camera Control ready</h3>
+							<p>
+								On supported iPhones running iOS 18+, assign your physical Camera Control button to launch PreSort straight
+								from the Lock Screen and press to snap directly into your selected album.
+							</p>
+						</article>
+					</div>
+				</section>
+
+				<section class="site-section" id="marketplace" aria-labelledby="marketplace-title">
+					<div class="section-heading">
+						<p class="eyebrow">Marketplace</p>
+						<h2 id="marketplace-title">Make your camera yours.</h2>
+						<p>Toggle only the tools you want on screen and customize the look and feel of your viewfinder—saved locally on your device.</p>
+					</div>
+					<div class="marketplace-grid">
+						<div class="marketplace-card">
+							<h3>Functional camera tools</h3>
+							<p>Enable or hide modular camera controls so your viewfinder stays as minimal or capable as you like.</p>
+							<ul class="pill-list">
+								<li>Composition Grid (Thirds, Golden, Square)</li>
+								<li>Manual Focus Lock</li>
+								<li>Live Photo Motion Clips</li>
+								<li>Pinch &amp; Slider Zoom</li>
+								<li>Exposure Compensation</li>
+								<li>Lens Switcher</li>
+								<li>iPhone Camera Control</li>
+							</ul>
+						</div>
+						<div class="marketplace-card">
+							<h3>Visual aesthetics &amp; shutters</h3>
+							<p>Mix and match curated themes, custom shutter artwork, button colors, borders, and corner shapes with a live preview.</p>
+							<ul class="pill-list">
+								<li>Classic Studio</li>
+								<li>Garden Bloom</li>
+								<li>Honeybee Meadow</li>
+								<li>Midnight Pastel</li>
+								<li>Classic, Bloom, Busy Bee, Square &amp; Heart Shutters</li>
+								<li>Custom Palette &amp; Reticle Swatches</li>
+							</ul>
+						</div>
+					</div>
+				</section>
+
+				<section class="site-section" id="privacy" aria-labelledby="privacy-title">
+					<div class="privacy-banner">
+						<div>
+							<p class="eyebrow">Privacy promise</p>
+							<h2 id="privacy-title">Your photos stay on your device.</h2>
+							<p>
+								PreSort processes and stores your photos, albums, and customizations locally—with no user account, no cloud
+								uploads, and no analytics in the current release. Even if future free versions display advertisements, your
+								photos, camera feed, and photo library contents are never shared with advertisers.
+							</p>
+						</div>
+						<div class="privacy-banner-actions">
+							<a class="site-btn site-btn-primary" href="privacy.html">Read Privacy Policy</a>
+							<a class="site-btn site-btn-secondary" href="support.html">Support &amp; FAQ</a>
+						</div>
+					</div>
+				</section>
+
+				<section class="site-section" aria-labelledby="demo-title">
+					<div class="demo-callout">
+						<div>
+							<p class="eyebrow">Try it in your browser</p>
+							<h2 id="demo-title">PreSort Web Camera</h2>
+							<p>Experience the album-first camera flow directly in your browser with local IndexedDB storage and ZIP album export.</p>
+						</div>
+						<a class="site-btn site-btn-primary" href="camera.html">Open Web Camera</a>
+					</div>
+				</section>
+			</main>
+
+			<footer class="site-footer">
+				<p>PreSort<span class="brand-period">.</span> Private, camera-first photography.</p>
+				<div class="footer-links">
+					<a href="camera.html">Web Camera</a>
+					<a href="support.html">Support</a>
+					<a href="privacy.html">Privacy Policy</a>
+					<a href="https://github.com/Maderlime/PreSort" rel="noopener noreferrer">GitHub</a>
+				</div>
+			</footer>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Support — PreSort</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f5f4f0" />
+		<meta name="description" content="Help, FAQ, and support links for PreSort on iOS and the web." />
+		<link rel="icon" type="image/svg+xml" href="assets/icons/presort-favicon.svg" />
+		<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+		<link rel="stylesheet" href="assets/css/site.css" />
+	</head>
+	<body>
+		<div class="site-shell">
+			<header class="site-topbar">
+				<a class="brand" href="index.html" aria-label="PreSort home">
+					<span class="brand-mark" aria-hidden="true">
+						<img src="assets/icons/presort-icon.svg" alt="" width="36" height="36" />
+					</span>
+					<span>presort<span class="brand-period">.</span></span>
+				</a>
+				<nav class="site-nav" aria-label="Primary">
+					<a href="index.html">Home</a>
+					<a href="camera.html">Web Camera</a>
+					<a href="support.html" aria-current="page">Support</a>
+					<a href="privacy.html">Privacy</a>
+				</nav>
+			</header>
+
+			<main class="doc-main">
+				<div class="doc-container">
+					<header class="doc-header">
+						<p class="eyebrow">Help &amp; FAQ</p>
+						<h1>PreSort Support</h1>
+						<p class="doc-lead">Answers to common questions about albums, camera controls, permissions, and privacy.</p>
+					</header>
+
+					<section class="faq-list" aria-label="Frequently asked questions">
+						<details class="faq-item" open>
+							<summary>Where are my photos saved?</summary>
+							<div class="faq-body">
+								<p>
+									PreSort saves photos directly into your iPhone's native Photos library.
+									When you pick a PreSort album, your photo is saved into that album. If no album is selected, captures
+									go to your Photos library's default Recents location.
+								</p>
+							</div>
+						</details>
+
+						<details class="faq-item">
+							<summary>Does importing a phone album duplicate my photos?</summary>
+							<div class="faq-body">
+								<p>
+									No. Importing a phone album into a PreSort album only records lightweight local references to the
+									media already in your photo library. Your original files stay untouched in place and are not copied or moved.
+								</p>
+							</div>
+						</details>
+
+						<details class="faq-item">
+							<summary>How do I set up iPhone Camera Control to open PreSort?</summary>
+							<div class="faq-body">
+								<p>On supported iPhones running iOS 18 or later:</p>
+								<ol>
+									<li>Open your iPhone's <strong>Settings</strong> app.</li>
+									<li>Go to <strong>Camera</strong> → <strong>Camera Control</strong>.</li>
+									<li>Under <strong>Launch Camera</strong>, select <strong>PreSort</strong>.</li>
+								</ol>
+								<p>
+									Photos captured from the Lock Screen are saved to your selected PreSort album the next time you open
+									PreSort. You can also toggle hardware-shutter capture in PreSort's <strong>Marketplace → Functional</strong> tab.
+								</p>
+							</div>
+						</details>
+
+						<details class="faq-item">
+							<summary>Why is a camera control unavailable on my device?</summary>
+							<div class="faq-body">
+								<p>
+									PreSort checks your active lens's hardware capabilities before enabling controls like exposure range,
+									zoom limits, or manual focus lock. If a specific camera lens does not report support for a control,
+									PreSort notes that clearly in the Marketplace rather than showing a non-working slider.
+								</p>
+							</div>
+						</details>
+
+						<details class="faq-item">
+							<summary>How do I manage permissions or remove my data?</summary>
+							<div class="faq-body">
+								<p>
+									All PreSort photos, albums, and settings stay strictly on your device. You can delete photos or albums
+									directly in Apple Photos, change Camera or Photos permissions in your iPhone's Settings,
+									or uninstall PreSort to clear all locally stored preferences and album registry records.
+								</p>
+							</div>
+						</details>
+
+						<details class="faq-item">
+							<summary>How does the Web Camera demo differ from the mobile app?</summary>
+							<div class="faq-body">
+								<p>
+									The browser demo at <a class="doc-link" href="camera.html">Web Camera</a> stores albums locally inside your
+									browser's IndexedDB storage and lets you export an album as a ZIP archive. Unlike the iOS app,
+									browsers cannot create albums directly in your iPhone's system Photos library.
+								</p>
+							</div>
+						</details>
+					</section>
+
+					<section class="doc-card" aria-labelledby="contact-title">
+						<h2 id="contact-title">Report a bug or ask a question</h2>
+						<p>
+							Need help with something not covered above, or want to report a bug or suggest a feature?
+							Open an issue on the PreSort GitHub repository and include your device model and OS version if reporting a bug.
+						</p>
+						<p>
+							<a class="site-btn site-btn-primary" href="https://github.com/Maderlime/PreSort/issues" rel="noopener noreferrer">
+								Open GitHub Issues
+							</a>
+						</p>
+					</section>
+
+					<section class="doc-card" aria-labelledby="privacy-link-title">
+						<h2 id="privacy-link-title">Privacy</h2>
+						<p>
+							Read how PreSort handles device permissions, on-device storage, and future advertising disclosures in our
+							<a class="doc-link" href="privacy.html">Privacy Policy</a>.
+						</p>
+					</section>
+				</div>
+			</main>
+
+			<footer class="site-footer">
+				<p>PreSort<span class="brand-period">.</span> Private, camera-first photography.</p>
+				<div class="footer-links">
+					<a href="index.html">Home</a>
+					<a href="camera.html">Web Camera</a>
+					<a href="privacy.html">Privacy Policy</a>
+					<a href="https://github.com/Maderlime/PreSort" rel="noopener noreferrer">GitHub</a>
+				</div>
+			</footer>
+		</div>
+	</body>
+</html>

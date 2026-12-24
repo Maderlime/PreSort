@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Web Camera — PreSort</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f5f4f0" />
+		<meta name="description" content="Try PreSort's album-first browser camera with local IndexedDB storage and ZIP export." />
+		<link rel="icon" type="image/svg+xml" href="assets/icons/presort-favicon.svg" />
+		<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+		<link rel="stylesheet" href="assets/css/camera.css" />
+		<script src="assets/js/camera.js" defer></script>
+	</head>
+	<body>
+		<div class="app-shell">
+			<header class="topbar">
+				<a class="brand" href="index.html" aria-label="PreSort home">
+					<span class="brand-mark" aria-hidden="true">
+						<img src="assets/icons/presort-icon.svg" alt="" width="34" height="34" />
+					</span>
+					<span>presort<span class="brand-period">.</span></span>
+				</a>
+				<nav class="topbar-nav" aria-label="Primary">
+					<a href="index.html">Home</a>
+					<a href="camera.html" aria-current="page">Web Camera</a>
+					<a href="support.html">Support</a>
+					<a href="privacy.html">Privacy</a>
+				</nav>
+			</header>
+
+			<main>
+				<section class="album-toolbar" aria-label="Photo destination">
+					<div class="album-picker">
+						<label for="album-select">Save photos to</label>
+						<select id="album-select" disabled>
+							<option value="">Create an album to get started</option>
+						</select>
+					</div>
+					<div class="album-actions">
+						<button class="button button-secondary" id="create-album" type="button">New album</button>
+						<button class="text-button" id="rename-album" type="button" disabled>Rename</button>
+						<button class="text-button" id="delete-album" type="button" disabled>Delete</button>
+					</div>
+				</section>
+
+				<section class="studio" aria-labelledby="page-title">
+					<div class="studio-heading">
+						<div>
+							<p class="eyebrow">A pocket-sized photo studio</p>
+							<h1 id="page-title">Hold on to this moment.</h1>
+							<p class="intro-copy">Turn on your camera, find your light, and take a little snapshot. Photos stay right in your browser.</p>
+						</div>
+						<span class="live-indicator" id="live-indicator" hidden>
+							<span></span> LIVE
+						</span>
+					</div>
+
+					<div class="camera-layout">
+						<div class="viewfinder">
+							<video id="camera-preview" autoplay playsinline muted hidden aria-label="Live camera preview"></video>
+							<div class="camera-placeholder" id="camera-placeholder">
+								<div class="placeholder-icon" aria-hidden="true">
+									<svg viewBox="0 0 48 48" fill="none">
+										<path d="M8 16h6l3-4h14l3 4h6a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3Z" />
+										<circle cx="24" cy="27" r="8" />
+									</svg>
+								</div>
+								<p class="placeholder-title">Your next favorite photo starts here.</p>
+								<p class="placeholder-copy">Allow camera access when your browser asks.</p>
+							</div>
+							<div class="viewfinder-corner corner-top-left" aria-hidden="true"></div>
+							<div class="viewfinder-corner corner-top-right" aria-hidden="true"></div>
+							<div class="viewfinder-corner corner-bottom-left" aria-hidden="true"></div>
+							<div class="viewfinder-corner corner-bottom-right" aria-hidden="true"></div>
+						</div>
+
+						<aside class="controls-panel" aria-label="Camera controls">
+							<div class="controls-copy">
+								<span class="step-number">01</span>
+								<div>
+									<h2>Get ready</h2>
+									<p>Make yourself comfortable. You can switch cameras any time.</p>
+								</div>
+							</div>
+							<div class="control-actions">
+								<button class="button button-primary" id="start-camera" type="button">
+									<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+										<path d="M14 5h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5" />
+										<path d="m3 12 8-6v12l-8-6Z" />
+									</svg>
+									<span>Turn camera on</span>
+								</button>
+								<button class="button button-secondary" id="switch-camera" type="button" hidden>
+									<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+										<path d="M20 7v5h-5M4 17v-5h5" />
+										<path d="M5.6 9a7 7 0 0 1 11.6-2L20 9M4 15l2.8 2a7 7 0 0 0 11.6-2" />
+									</svg>
+									<span>Switch camera</span>
+								</button>
+								<button class="button button-capture" id="capture-photo" type="button" disabled>
+									<span class="shutter-icon" aria-hidden="true"></span>
+									<span>Take photo</span>
+								</button>
+								<button class="text-button" id="stop-camera" type="button" hidden>Turn camera off</button>
+							</div>
+							<div class="camera-adjustments" aria-label="Camera adjustments">
+								<div class="adjustment-control" id="exposure-control" hidden>
+									<label for="exposure-slider">Exposure <output id="exposure-value" for="exposure-slider">0</output></label>
+									<input id="exposure-slider" type="range" disabled />
+								</div>
+								<div class="adjustment-control" id="focus-control" hidden>
+									<label for="focus-slider">Manual focus <output id="focus-value" for="focus-slider">—</output></label>
+									<input id="focus-slider" type="range" disabled />
+								</div>
+								<p class="focus-hint" id="focus-hint" hidden>Tap the preview to focus.</p>
+							</div>
+							<p class="camera-status" id="camera-status" role="status" aria-live="polite">Your camera is off.</p>
+							<p class="permission-note">Camera access is only used for the live preview and photos you choose to take.</p>
+						</aside>
+					</div>
+				</section>
+
+				<section class="memories" aria-labelledby="memories-title">
+					<div class="memories-heading">
+						<div>
+							<p class="eyebrow">The good stuff</p>
+							<h2 id="memories-title">Your snapshots <span id="photo-count">(0)</span></h2>
+						</div>
+						<div class="export-actions">
+							<button class="button button-secondary" id="export-album" type="button" disabled>Export album</button>
+							<button class="button button-secondary" id="export-all" type="button" disabled>Export all</button>
+						</div>
+					</div>
+					<p class="gallery-note">Export downloads a ZIP copy of your browser albums. Import it into Photos to keep it there.</p>
+					<p class="empty-gallery" id="empty-gallery">Your snapshots will show up here.</p>
+					<div class="photo-grid" id="photo-grid" aria-live="polite"></div>
+				</section>
+			</main>
+
+			<footer class="page-footer">
+				<p>PreSort<span class="brand-period">.</span> No uploads. No account. Just you and your camera.</p>
+				<p class="footer-nav">
+					<a class="footer-link" href="index.html">Home</a>
+					<a class="footer-link" href="support.html">Support</a>
+					<a class="footer-link" href="privacy.html">Privacy Policy</a>
+				</p>
+			</footer>
+		</div>
+		<dialog class="album-dialog" id="album-dialog" aria-labelledby="album-dialog-title">
+			<form id="album-form">
+				<p class="eyebrow">Your photo library</p>
+				<h2 id="album-dialog-title">Create an album</h2>
+				<label for="album-name">Album name</label>
+				<input id="album-name" name="album-name" type="text" maxlength="60" autocomplete="off" required />
+				<p class="dialog-error" id="album-dialog-error" role="alert" hidden></p>
+				<div class="dialog-actions">
+					<button class="button button-secondary" id="cancel-album" type="button">Cancel</button>
+					<button class="button button-primary" id="save-album" type="submit">Create album</button>
+				</div>
+			</form>
+		</dialog>
+	</body>
+</html>
